@@ -1,146 +1,356 @@
-pull_request_rules:
-  - name: comment ctl
-    conditions:
-      - head = p-comment
-    actions:
-      comment:
-        message: bbp-f0053 comment ctl
-        bot_account: rexnetpl
-  - name: comment neg
-    conditions:
-      - head = p-comment
-    actions:
-      comment:
-        message: bbp-f0053 comment neg
-        bot_account: bbp-mg-vic
-  - name: comment tst
-    conditions:
-      - head = p-comment
-    actions:
-      comment:
-        message: bbp-f0053 comment tst
-        bot_account: testoworex1
-  - name: review-comment ctl
-    conditions:
-      - head = p-reviewc
-    actions:
-      review:
-        type: COMMENT
-        message: bbp-f0053 review ctl
-        bot_account: rexnetpl
-  - name: review-comment neg
-    conditions:
-      - head = p-reviewc
-    actions:
-      review:
-        type: COMMENT
-        message: bbp-f0053 review neg
-        bot_account: bbp-mg-vic
-  - name: review-comment tst
-    conditions:
-      - head = p-reviewc
-    actions:
-      review:
-        type: COMMENT
-        message: bbp-f0053 review tst
-        bot_account: testoworex1
-  - name: approve app
-    conditions:
-      - head = p-approve
-    actions:
-      review:
-        type: APPROVE
-        message: bbp-f0053 approve app
-  - name: approve ctl
-    conditions:
-      - head = p-approve
-    actions:
-      review:
-        type: APPROVE
-        message: bbp-f0053 approve ctl
-        bot_account: rexnetpl
-  - name: approve neg
-    conditions:
-      - head = p-approve
-    actions:
-      review:
-        type: APPROVE
-        message: bbp-f0053 approve neg
-        bot_account: bbp-mg-vic
-  - name: approve tst
-    conditions:
-      - head = p-approve
-    actions:
-      review:
-        type: APPROVE
-        message: bbp-f0053 approve tst
-        bot_account: testoworex1
-  - name: request-reviews ctl
-    conditions:
-      - head = p-reqrev
-    actions:
-      request_reviews:
-        users:
-          - testoworex1
-        bot_account: rexnetpl
-  - name: request-reviews neg
-    conditions:
-      - head = p-reqrev
-    actions:
-      request_reviews:
-        users:
-          - testoworex1
-        bot_account: bbp-mg-vic
-  - name: request-reviews tst
-    conditions:
-      - head = p-reqrev
-    actions:
-      request_reviews:
-        users:
-          - testoworex1
-        bot_account: testoworex1
-  - name: copy ctl
-    conditions:
-      - head = p-copy
-    actions:
-      copy:
-        branches:
-          - dst-ctl
-        bot_account: rexnetpl
-  - name: copy neg
-    conditions:
-      - head = p-copy
-    actions:
-      copy:
-        branches:
-          - dst-neg
-        bot_account: bbp-mg-vic
-  - name: copy tst
-    conditions:
-      - head = p-copy
-    actions:
-      copy:
-        branches:
-          - dst-tst
-        bot_account: testoworex1
-  - name: merge ctl
-    conditions:
-      - head = p-merge-ctl
-    actions:
-      merge:
-        method: merge
-        merge_bot_account: rexnetpl
-  - name: merge neg
-    conditions:
-      - head = p-merge-neg
-    actions:
-      merge:
-        method: merge
-        merge_bot_account: bbp-mg-vic
-  - name: merge tst
-    conditions:
-      - head = p-merge-tst
-    actions:
-      merge:
-        method: merge
-        merge_bot_account: testoworex1
+{
+ "merge_queue": {
+  "max_parallel_checks": 1
+ },
+ "defaults": {
+  "actions": {
+   "copy": {
+    "bot_account": "testoworex1"
+   }
+  }
+ },
+ "merge_protections_settings": {
+  "auto_merge_conditions": [
+   "head ~= ^q-"
+  ]
+ },
+ "queue_rules": [
+  {
+   "name": "draft ctl",
+   "queue_conditions": [
+    "head = q-draft-ctl"
+   ],
+   "merge_conditions": [
+    "-label = nigdy"
+   ],
+   "draft_bot_account": "rexnetpl",
+   "merge_method": "merge"
+  },
+  {
+   "name": "merge ctl",
+   "queue_conditions": [
+    "head = q-merge-ctl"
+   ],
+   "merge_bot_account": "rexnetpl",
+   "merge_method": "merge"
+  },
+  {
+   "name": "update ctl",
+   "queue_conditions": [
+    "head = q-update-ctl"
+   ],
+   "update_bot_account": "rexnetpl",
+   "update_method": "merge",
+   "merge_method": "merge"
+  },
+  {
+   "name": "draft neg",
+   "queue_conditions": [
+    "head = q-draft-neg"
+   ],
+   "merge_conditions": [
+    "-label = nigdy"
+   ],
+   "draft_bot_account": "bbp-mg-vic",
+   "merge_method": "merge"
+  },
+  {
+   "name": "merge neg",
+   "queue_conditions": [
+    "head = q-merge-neg"
+   ],
+   "merge_bot_account": "bbp-mg-vic",
+   "merge_method": "merge"
+  },
+  {
+   "name": "update neg",
+   "queue_conditions": [
+    "head = q-update-neg"
+   ],
+   "update_bot_account": "bbp-mg-vic",
+   "update_method": "merge",
+   "merge_method": "merge"
+  },
+  {
+   "name": "draft tst",
+   "queue_conditions": [
+    "head = q-draft-tst"
+   ],
+   "merge_conditions": [
+    "-label = nigdy"
+   ],
+   "draft_bot_account": "testoworex1",
+   "merge_method": "merge"
+  },
+  {
+   "name": "merge tst",
+   "queue_conditions": [
+    "head = q-merge-tst"
+   ],
+   "merge_bot_account": "testoworex1",
+   "merge_method": "merge"
+  },
+  {
+   "name": "update tst",
+   "queue_conditions": [
+    "head = q-update-tst"
+   ],
+   "update_bot_account": "testoworex1",
+   "update_method": "merge",
+   "merge_method": "merge"
+  }
+ ],
+ "pull_request_rules": [
+  {
+   "name": "var case",
+   "conditions": [
+    "head = l-comment"
+   ],
+   "actions": {
+    "comment": {
+     "message": "bbp-f0053 var case",
+     "bot_account": "TestoworeX1"
+    }
+   }
+  },
+  {
+   "name": "var space",
+   "conditions": [
+    "head = l-comment"
+   ],
+   "actions": {
+    "comment": {
+     "message": "bbp-f0053 var space",
+     "bot_account": " testoworex1 "
+    }
+   }
+  },
+  {
+   "name": "var nl",
+   "conditions": [
+    "head = l-comment"
+   ],
+   "actions": {
+    "comment": {
+     "message": "bbp-f0053 var nl",
+     "bot_account": "testoworex1\n"
+    }
+   }
+  },
+  {
+   "name": "var tpl-author",
+   "conditions": [
+    "head = l-comment"
+   ],
+   "actions": {
+    "comment": {
+     "message": "bbp-f0053 var tpl-author",
+     "bot_account": "{{ author }}"
+    }
+   }
+  },
+  {
+   "name": "var ctl-case",
+   "conditions": [
+    "head = l-comment"
+   ],
+   "actions": {
+    "comment": {
+     "message": "bbp-f0053 var ctl-case",
+     "bot_account": "RexnetPL"
+    }
+   }
+  },
+  {
+   "name": "edit neg",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "edit": {
+     "draft": true,
+     "bot_account": "bbp-mg-vic"
+    }
+   }
+  },
+  {
+   "name": "update neg",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "update": {
+     "bot_account": "bbp-mg-vic"
+    }
+   }
+  },
+  {
+   "name": "rebase neg",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "rebase": {
+     "bot_account": "bbp-mg-vic"
+    }
+   }
+  },
+  {
+   "name": "squash neg",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "squash": {
+     "bot_account": "bbp-mg-vic"
+    }
+   }
+  },
+  {
+   "name": "edit tst",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "edit": {
+     "draft": true,
+     "bot_account": "testoworex1"
+    }
+   }
+  },
+  {
+   "name": "update tst",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "update": {
+     "bot_account": "testoworex1"
+    }
+   }
+  },
+  {
+   "name": "rebase tst",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "rebase": {
+     "bot_account": "testoworex1"
+    }
+   }
+  },
+  {
+   "name": "squash tst",
+   "conditions": [
+    "head = r-tst"
+   ],
+   "actions": {
+    "squash": {
+     "bot_account": "testoworex1"
+    }
+   }
+  },
+  {
+   "name": "edit ctl",
+   "conditions": [
+    "head = r-ctl3"
+   ],
+   "actions": {
+    "edit": {
+     "draft": true,
+     "bot_account": "rexnetpl"
+    }
+   }
+  },
+  {
+   "name": "update ctl",
+   "conditions": [
+    "head = r-ctl1"
+   ],
+   "actions": {
+    "update": {
+     "bot_account": "rexnetpl"
+    }
+   }
+  },
+  {
+   "name": "rebase ctl",
+   "conditions": [
+    "head = r-ctl2"
+   ],
+   "actions": {
+    "rebase": {
+     "bot_account": "rexnetpl"
+    }
+   }
+  },
+  {
+   "name": "squash ctl",
+   "conditions": [
+    "head = r-ctl2"
+   ],
+   "actions": {
+    "squash": {
+     "bot_account": "rexnetpl"
+    }
+   }
+  },
+  {
+   "name": "merge for backport",
+   "conditions": [
+    "head = l-tpl"
+   ],
+   "actions": {
+    "merge": {
+     "method": "merge"
+    }
+   }
+  },
+  {
+   "name": "backport ctl",
+   "conditions": [
+    "head = l-tpl",
+    "merged"
+   ],
+   "actions": {
+    "backport": {
+     "branches": [
+      "dst-ctl"
+     ],
+     "bot_account": "rexnetpl"
+    }
+   }
+  },
+  {
+   "name": "backport neg",
+   "conditions": [
+    "head = l-tpl",
+    "merged"
+   ],
+   "actions": {
+    "backport": {
+     "branches": [
+      "dst-neg"
+     ],
+     "bot_account": "bbp-mg-vic"
+    }
+   }
+  },
+  {
+   "name": "backport tst",
+   "conditions": [
+    "head = l-tpl",
+    "merged"
+   ],
+   "actions": {
+    "backport": {
+     "branches": [
+      "dst-tst"
+     ],
+     "bot_account": "testoworex1"
+    }
+   }
+  }
+ ]
+}
