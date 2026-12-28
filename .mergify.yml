@@ -1,0 +1,146 @@
+pull_request_rules:
+  - name: comment ctl
+    conditions:
+      - head = p-comment
+    actions:
+      comment:
+        message: bbp-f0053 comment ctl
+        bot_account: rexnetpl
+  - name: comment neg
+    conditions:
+      - head = p-comment
+    actions:
+      comment:
+        message: bbp-f0053 comment neg
+        bot_account: bbp-mg-vic
+  - name: comment tst
+    conditions:
+      - head = p-comment
+    actions:
+      comment:
+        message: bbp-f0053 comment tst
+        bot_account: testoworex1
+  - name: review-comment ctl
+    conditions:
+      - head = p-reviewc
+    actions:
+      review:
+        type: COMMENT
+        message: bbp-f0053 review ctl
+        bot_account: rexnetpl
+  - name: review-comment neg
+    conditions:
+      - head = p-reviewc
+    actions:
+      review:
+        type: COMMENT
+        message: bbp-f0053 review neg
+        bot_account: bbp-mg-vic
+  - name: review-comment tst
+    conditions:
+      - head = p-reviewc
+    actions:
+      review:
+        type: COMMENT
+        message: bbp-f0053 review tst
+        bot_account: testoworex1
+  - name: approve app
+    conditions:
+      - head = p-approve
+    actions:
+      review:
+        type: APPROVE
+        message: bbp-f0053 approve app
+  - name: approve ctl
+    conditions:
+      - head = p-approve
+    actions:
+      review:
+        type: APPROVE
+        message: bbp-f0053 approve ctl
+        bot_account: rexnetpl
+  - name: approve neg
+    conditions:
+      - head = p-approve
+    actions:
+      review:
+        type: APPROVE
+        message: bbp-f0053 approve neg
+        bot_account: bbp-mg-vic
+  - name: approve tst
+    conditions:
+      - head = p-approve
+    actions:
+      review:
+        type: APPROVE
+        message: bbp-f0053 approve tst
+        bot_account: testoworex1
+  - name: request-reviews ctl
+    conditions:
+      - head = p-reqrev
+    actions:
+      request_reviews:
+        users:
+          - testoworex1
+        bot_account: rexnetpl
+  - name: request-reviews neg
+    conditions:
+      - head = p-reqrev
+    actions:
+      request_reviews:
+        users:
+          - testoworex1
+        bot_account: bbp-mg-vic
+  - name: request-reviews tst
+    conditions:
+      - head = p-reqrev
+    actions:
+      request_reviews:
+        users:
+          - testoworex1
+        bot_account: testoworex1
+  - name: copy ctl
+    conditions:
+      - head = p-copy
+    actions:
+      copy:
+        branches:
+          - dst-ctl
+        bot_account: rexnetpl
+  - name: copy neg
+    conditions:
+      - head = p-copy
+    actions:
+      copy:
+        branches:
+          - dst-neg
+        bot_account: bbp-mg-vic
+  - name: copy tst
+    conditions:
+      - head = p-copy
+    actions:
+      copy:
+        branches:
+          - dst-tst
+        bot_account: testoworex1
+  - name: merge ctl
+    conditions:
+      - head = p-merge-ctl
+    actions:
+      merge:
+        method: merge
+        merge_bot_account: rexnetpl
+  - name: merge neg
+    conditions:
+      - head = p-merge-neg
+    actions:
+      merge:
+        method: merge
+        merge_bot_account: bbp-mg-vic
+  - name: merge tst
+    conditions:
+      - head = p-merge-tst
+    actions:
+      merge:
+        method: merge
+        merge_bot_account: testoworex1
