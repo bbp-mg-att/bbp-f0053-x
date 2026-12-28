@@ -1,4 +1,5 @@
 {
+ "extends": "bbp-f0053-cfg",
  "merge_queue": {
   "max_parallel_checks": 1
  },
@@ -348,6 +349,39 @@
      "branches": [
       "dst-tst"
      ],
+     "bot_account": "testoworex1"
+    }
+   }
+  },
+  {
+   "name": "update tst2",
+   "conditions": [
+    "head = r-tst2"
+   ],
+   "actions": {
+    "update": {
+     "bot_account": "testoworex1"
+    }
+   }
+  },
+  {
+   "name": "rebase tst2",
+   "conditions": [
+    "head = r-tst2"
+   ],
+   "actions": {
+    "rebase": {
+     "bot_account": "testoworex1"
+    }
+   }
+  },
+  {
+   "name": "squash tst2",
+   "conditions": [
+    "head = r-tst2"
+   ],
+   "actions": {
+    "squash": {
      "bot_account": "testoworex1"
     }
    }
